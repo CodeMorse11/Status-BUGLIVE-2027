@@ -1,58 +1,20 @@
-# BUG LIVES — Status Center
+# BUG LIVES Status Center + Analytics
 
-Projeto independente da central de status do BUG LIVES, preparado para deploy no **Cloudflare Pages**. Este repositório contém somente o Status Center; o site principal permanece em `CodeMorse11/BUGLIVE-2027`.
+Repositório independente do site principal. Cloudflare Pages: framework None, build command vazio, output directory /.
 
-## Deploy no Cloudflare Pages
+## Cloudflare Pages secrets
+- SUPABASE_URL: URL do projeto.
+- SUPABASE_SERVICE_ROLE_KEY: chave secreta service_role; nunca exponha no navegador.
+- METRICS_INGEST_TOKEN: token aleatório longo, igual ao configurado no bot.
+- STATUS_WEBSITE_URL: https://buglive.pages.dev
 
-1. No Cloudflare, acesse **Workers & Pages → Create → Pages → Connect to Git**.
-2. Selecione `CodeMorse11/Status-BUGLIVE-2027`.
-3. Configure o projeto:
-   - **Production branch:** `main`
-   - **Build command:** deixar vazio
-   - **Build output directory:** `/`
-4. Faça o deploy. A API será publicada em `/api/status` pelas Pages Functions.
+## Supabase
+Execute supabase/schema.sql no SQL Editor. Mantenha RLS habilitado e não crie políticas públicas. As Functions acessam via service_role no servidor.
 
-## Variáveis opcionais
+## Bot
+O código está em bot/. Configure bot/.env a partir de bot/.env.example. Ative Server Members Intent. Use Node 20+, npm install, npm start. Para Discloud, envie o conteúdo da pasta bot como raiz do aplicativo. Defina METRICS_API_URL para a URL pública deste Status terminada em /api/metrics.
 
-Em **Settings → Variables and Secrets**, configure:
+## APIs
+GET /api/status verifica site, widget Discord, Supabase e heartbeat recente. GET /api/metrics fornece dados agregados. POST /api/metrics recebe eventos e snapshots com Bearer token. O Gateway só fica verde com heartbeat recente.
 
-| Variável | Padrão / finalidade |
-|---|---|
-| `STATUS_WEBSITE_URL` | `https://buglive.pages.dev` |
-| `STATUS_API_URL` | `https://buglive.pages.dev/api/health` |
-| `STATUS_BUGFLIX_URL` | URL do endpoint de saúde do BUGFLIX |
-| `STATUS_ROOMS_URL` | URL do endpoint de saúde do BUG ROOMS |
-| `STATUS_SUPABASE_HEALTH_URL` | Endpoint público de health check do backend |
-
-As três últimas variáveis ficam opcionais. Informe somente endpoints públicos de verificação, nunca chaves privadas, tokens ou URLs com credenciais. Sem endpoint configurado, o componente aparece como **Não verificado**.
-
-## Funcionamento
-
-- A página consulta `GET /api/status` ao abrir e a cada 60 segundos.
-- A Function consulta os endpoints configurados com timeout de 8 segundos.
-- Respostas HTTP 2xx são consideradas operacionais; erros 4xx indicam instabilidade; erros 5xx ou falha de conexão indicam indisponibilidade.
-- A API não retorna URLs de destino nem segredos.
-- A central não depende de framework ou etapa de build.
-
-## Endereços
-
-- Site principal: https://buglive.pages.dev
-- Central de status: https://status.buglive.pages.dev
-- Suporte: https://discord.gg/e8QW7wDeN
-
-## Estrutura
-
-```
-.
-├── assets/
-│   ├── app.js
-│   └── style.css
-├── functions/
-│   └── api/
-│       └── status.js
-├── favicon.svg
-├── index.html
-├── _headers
-├── _redirects
-└── README.md
-```
+O histórico começa após o bot ser instalado. O banco não armazena IDs, nomes ou mensagens dos membros.

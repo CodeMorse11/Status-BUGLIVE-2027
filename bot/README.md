@@ -28,3 +28,6 @@ Preencha os IDs numéricos das variáveis `EMOJI_*_ID` para fixar emojis especí
 
 ## Segurança
 Nunca publique `.env`, `DISCORD_TOKEN`, `METRICS_INGEST_TOKEN` nem a chave service-role do Supabase. A chave service-role fica somente nos secrets do Cloudflare. O painel expõe apenas contagens agregadas e não exibe tokens, IDs ou nomes dos membros.
+
+
+> **Importante — canal dinâmico:** se o bot principal do BUG LIVE já atualiza a call com a presença do site, deixe `DYNAMIC_VOICE_CHANNEL_ID` vazio neste bot de monitoramento. Assim, ele não sobrescreve o contador publicado pelo bot principal. O Status Center apenas lê o nome da call configurada.

@@ -18,3 +18,14 @@ O código está em bot/. Configure bot/.env a partir de bot/.env.example. Ative 
 GET /api/status verifica site, widget Discord, Supabase e heartbeat recente. GET /api/metrics fornece dados agregados. POST /api/metrics recebe eventos e snapshots com Bearer token. O Gateway só fica verde com heartbeat recente.
 
 O histórico começa após o bot ser instalado. O banco não armazena IDs, nomes ou mensagens dos membros.
+
+
+## BUG STATUS — abertura direta e presença do BUG LIVE
+
+- A página abre diretamente no painel; não existe mais tela bloqueando o acesso para “Testar conexão”.
+- Os serviços aparecem como `PENDING` dentro do próprio painel até a API confirmar cada estado.
+- O painel atualiza automaticamente a cada 30 segundos.
+- A quantidade de pessoas online é lida do nome da call dinâmica configurada no bot, no formato `📊 • usuários ativos 12`.
+- O Status Center tenta descobrir o canal selecionado no bot pela rota interna `/internal/discord/guild-settings/:guildId`; se essa consulta não estiver disponível, usa `DISCORD_USERS_VOICE_CHANNEL_ID` (padrão: `1575257700131020904`).
+- Configure nos secrets do Cloudflare Pages: `DISCORD_BOT_TOKEN`, `BUGLIVE_API_URL`, `BOT_INTERNAL_SECRET`, `DISCORD_GUILD_ID` e, se necessário, `DISCORD_USERS_VOICE_CHANNEL_ID`.
+- O token do bot e o segredo interno ficam somente no backend. Se a call não puder ser consultada, o painel mostra `—`, nunca inventa zero.

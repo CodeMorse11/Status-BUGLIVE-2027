@@ -29,3 +29,4 @@ O histórico começa após o bot ser instalado. O banco não armazena IDs, nomes
 - O Status Center tenta descobrir o canal selecionado no bot pela rota interna `/internal/discord/guild-settings/:guildId`; se essa consulta não estiver disponível, usa `DISCORD_USERS_VOICE_CHANNEL_ID` (padrão: `1575257700131020904`).
 - Configure nos secrets do Cloudflare Pages: `DISCORD_BOT_TOKEN`, `BUGLIVE_API_URL`, `BOT_INTERNAL_SECRET`, `DISCORD_GUILD_ID` e, se necessário, `DISCORD_USERS_VOICE_CHANNEL_ID`.
 - O token do bot e o segredo interno ficam somente no backend. Se a call não puder ser consultada, o painel mostra `—`, nunca inventa zero.
+- Link CodeNuxus: https://discord.gg/codenexus
